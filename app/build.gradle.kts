@@ -6,7 +6,11 @@ plugins {
 
 android {
     namespace = "com.opengps.altlocationservices"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
@@ -49,7 +53,11 @@ dependencies {
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.cio)
     implementation(libs.ktor.client.content.negotiation)
-    implementation(libs.ktor.serialization.kotlinx.json)
+    implementation(libs.ktor.serialization.kotlinx.json) {
+        // Ktor uses archived Kaml only for OpenAPI YAML, which this client does not use.
+        exclude(group = "com.charleskorn.kaml", module = "kaml")
+    }
+    implementation(platform(libs.kotlinx.serialization.bom))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
